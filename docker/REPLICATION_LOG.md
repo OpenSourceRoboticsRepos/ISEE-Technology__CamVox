@@ -114,7 +114,8 @@ indistinguishable. Both keep metric scale (about 1.4 % scale error), which monoc
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2021/repos/ISEE-Technology__CamVox
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ISEE-Technology__CamVox.git
+cd ISEE-Technology__CamVox
 docker build --progress=plain -t osrr/isee-technology__camvox:demo .
 docker/fetch_data.sh /path/to/data            # 576 MiB prefix of CamVox.bag + 27 MB GT bag (Zenodo can be very slow / 504)
 docker run --rm --cpus=3 --name osrr_camvox -e ROS_DOMAIN_ID=270 -v /path/to/data:/data osrr/isee-technology__camvox:demo
