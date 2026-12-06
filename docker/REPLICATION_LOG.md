@@ -4,23 +4,23 @@ year: 2021
 repo: ISEE-Technology__CamVox
 url: https://github.com/ISEE-Technology/CamVox
 commit: 34ed22c
-paper: CamVox: A Low-cost and Accurate Lidar-assisted Visual SLAM System
+paper: "CamVox: A Low-cost and Accurate Lidar-assisted Visual SLAM System"
 languages: C++ (ORB-SLAM2 fork, ROS1 rosbuild node)
-ros: ROS 1 Melodic (upstream: Kinetic/Melodic)
+ros: "ROS 1 Melodic (upstream: Kinetic/Melodic)"
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/fetch_data.sh, docker/runner/{offline_runner.cc,CMakeLists.txt}, docker/demo/{run_demo.sh,ate.py,run_ros_node.sh}
 base_image: ros:melodic-perception-bionic
-gpu_required: no
+gpu_required: "no"
 data: downloaded first 576 MiB (13.9 s, 139 RGB+lidar-depth frames, 52 m) of the authors' CamVox.bag (Zenodo 5749452, 24 GB total, HTTP Range) + RTK ground-truth bag (27 MB, Google Drive); also calibration.bag (2.07 GB, Google Drive) for an extra run
 demo: CamVox RGB-D SLAM (lidar depth) + ORB-SLAM2 RGB-D and mono baselines on the same bag segment, ATE vs RTK/INS ground truth
 run_command: docker build -t osrr/isee-technology__camvox:demo . && docker/fetch_data.sh /data/dir && docker run --rm --cpus=3 --name osrr_camvox -e ROS_DOMAIN_ID=270 -v /data/dir:/data osrr/isee-technology__camvox:demo
 result: partial
-result_detail: SUSTech CamVox.bag first 13.9 s (139 frames, 52 m): CamVox tracked 139/139, ATE RMSE 0.247 m SE3 (0.48 % of length; 0.117 m Sim3, scale 1.014); ORB-SLAM2 RGB-D 0.255 m SE3; ORB-SLAM2 mono 0.106 m after Sim3 (scale 10.95, metric scale lost); [demo] RESULT: PASS
+result_detail: "SUSTech CamVox.bag first 13.9 s (139 frames, 52 m): CamVox tracked 139/139, ATE RMSE 0.247 m SE3 (0.48 % of length; 0.117 m Sim3, scale 1.014); ORB-SLAM2 RGB-D 0.255 m SE3; ORB-SLAM2 mono 0.106 m after Sim3 (scale 10.95, metric scale lost); [demo] RESULT: PASS"
 fixes: OpenCV version check 3.4.1->3 (bionic has 3.2); removed prebuilt 16.04 binaries (lib/*.so, build/) and prebuilt boost/opencv from rosbuild CMake; flann lz4.h vs roslz4 conflict (symlink system lz4.h); repo placed at hard-coded /home/zyw/catkin_ws/src/camvox; Xvfb for the always-on PCL CloudViewer thread; bounded wait on uninitialised loopbusy/cloudbusy flags; offline rosbag runner instead of rosbag play; ORB-SLAM2 baseline unistd.h + Eigen allocator fixes; Zenodo 504s -> parallel 32 MB Range pieces + rosbag reindex of truncated bag; CamVox.bag Google Drive link dead (404)
 image_size: 3.05 GB
 build_minutes: 15
 work_minutes: 85
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
